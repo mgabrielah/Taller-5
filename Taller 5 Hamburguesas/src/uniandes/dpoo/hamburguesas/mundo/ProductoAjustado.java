@@ -44,8 +44,15 @@ public class ProductoAjustado implements Producto
      */
     @Override
     public int getPrecio( )
-    {
-        return 0;
+    {	
+		int precioTotal = productoBase.getPrecio();
+		
+		for (Ingrediente ing : agregados)
+		{
+		    precioTotal += ing.getCostoAdicional();
+		}
+		return precioTotal;
+    	
     }
 
     /**
@@ -54,23 +61,38 @@ public class ProductoAjustado implements Producto
      * El texto incluye el producto base, los ingredientes adicionales con su costo, los ingredientes eliminados, y el precio total
      */
     @Override
-    public String generarTextoFactura( )
+    public String generarTextoFactura()
     {
-        StringBuffer sb = new StringBuffer( );
-        sb.append( productoBase );
-        for( Ingrediente ing : agregados )
+        StringBuffer sb = new StringBuffer();
+        sb.append(productoBase.getNombre());
+        sb.append("\n");
+        sb.append("            " + productoBase.getPrecio());
+        sb.append("\n");
+        
+        for (Ingrediente ing : agregados)
         {
-            sb.append( "    +" + ing.getNombre( ) );
-            sb.append( "                " + ing.getCostoAdicional( ) );
+            sb.append("    +" + ing.getNombre());
+            sb.append("                " + ing.getCostoAdicional());
+            sb.append("\n");
         }
-        for( Ingrediente ing : eliminados )
+        for (Ingrediente ing : eliminados)
         {
-            sb.append( "    -" + ing.getNombre( ) );
+            sb.append("    -" + ing.getNombre());
+            sb.append("\n");
         }
+        
+        sb.append("            " + getPrecio());
+        sb.append("\n");
+        
+        return sb.toString();
+    }
+    
+    public void agregarIngrediente(Ingrediente ingrediente) {
+        agregados.add(ingrediente);
+    }
 
-        sb.append( "            " + getPrecio( ) + "\n" );
-
-        return sb.toString( );
+    public void quitarIngrediente(Ingrediente ingrediente) {
+        eliminados.add(ingrediente);
     }
 
 }

@@ -59,6 +59,11 @@ public class Pedido
      * Retorna el identificador del pedido
      * @return
      */
+    
+    public static void reiniciarNumP() {
+        numeroPedidos = 0;
+    }
+    
     public int getIdPedido( )
     {
         return idPedido;
@@ -163,5 +168,4 @@ public class Pedido
         out.print( factura );
         out.close( );
     }
-
 }
